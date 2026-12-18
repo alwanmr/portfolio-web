@@ -32,9 +32,11 @@ export interface ProjectEntry {
 /**
  * Published projects only. Never add drafts or "coming soon" placeholders.
  *
- * NOTE: the house-price metrics below mirror the authoritative values in
- * `model_web_export.json -> metrics_and_gates`. Batch 2 re-issues this file
- * with the values read directly from that JSON.
+ * NOTE: the house-price metrics below are static display values on purpose,
+ * so this file stays tiny and the homepage never bundles the ~103 KB
+ * `model_web_export.json`. They mirror `metrics_and_gates` exactly
+ * (MAE 14588.877 -> $14,588.88, RMSE 26442.068 -> $26,442.07, R2 0.90813 ->
+ * 0.9081, 5/5 gates); predict.test.ts asserts the gate count from the JSON.
  */
 export const PROJECTS: ProjectEntry[] = [
     {
@@ -58,7 +60,7 @@ export const PROJECTS: ProjectEntry[] = [
             "Five automated quality gates block under-performing runs from the model registry.",
             "Registry alias hot-swap and rollback with zero service restarts.",
             "Structured JSON logs, Prometheus alerts, and a Grafana operational dashboard.",
-            "Drift detection with PSI, KS tests, and BH-FDR correction on 79 input features.",
+            "Drift detection with PSI, KS tests, Chi-Square + Cramér's V, and BH-FDR correction on 79 input features.",
             "Client-side TypeScript inference with numerical parity to scikit-learn.",
         ],
         href: "/projects/house-price",

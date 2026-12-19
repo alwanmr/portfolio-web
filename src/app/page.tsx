@@ -45,6 +45,17 @@ export default function HomePage() {
             </ButtonLink>
             <ButtonLink href={SITE.social.github.href}>GitHub</ButtonLink>
             <ButtonLink href={SITE.social.linkedin.href}>LinkedIn</ButtonLink>
+            {SITE.cvHref ? (
+              <a
+                href={SITE.cvHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-border-strong bg-surface px-5 py-2 text-sm font-semibold text-ink transition-colors hover:bg-surface-muted"
+              >
+                Download CV
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            ) : null}
           </div>
         </div>
 

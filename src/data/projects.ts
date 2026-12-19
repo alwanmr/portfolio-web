@@ -66,7 +66,7 @@ export const PROJECTS: ProjectEntry[] = [
         href: "/projects/house-price",
         repoUrl:
             "https://github.com/alwanmr/Portfolio/tree/main/02-house-price-mlops",
-        coverImage: "/images/house-price/06_grafana_dashboard.png",
+        coverImage: "/images/house-price/cover-house.jpg",
         metrics: [
             { label: "Test MAE", value: "$14,588.88", hint: "Holdout, 219 unseen homes" },
             { label: "RMSE", value: "$26,442.07", hint: "Holdout, 219 unseen homes" },

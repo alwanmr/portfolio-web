@@ -35,7 +35,7 @@ export function ProjectSpotlight({
                                 fill
                                 sizes="(min-width: 1024px) 46vw, (min-width: 640px) 90vw, 92vw"
                                 preload={preloadCover}
-                                className="object-cover object-top"
+                                className="object-cover object-center"
                             />
                         </div>
                     ) : null}

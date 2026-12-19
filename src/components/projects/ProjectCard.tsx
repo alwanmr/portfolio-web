@@ -23,7 +23,7 @@ export function ProjectCard({ project, className = "" }: ProjectCardProps) {
                         alt={`Preview of ${project.title}`}
                         fill
                         sizes="(min-width: 1280px) 30vw, (min-width: 640px) 46vw, 92vw"
-                        className="object-cover object-top"
+                        className="object-cover object-center"
                     />
                 </div>
             ) : null}

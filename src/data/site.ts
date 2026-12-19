@@ -48,7 +48,7 @@ export interface SiteConfig {
     capabilities: CapabilityPillar[];
 }
 
-const CV_HREF: string | null = null;
+const CV_HREF: string | null = "/cv.pdf";
 
 export const SITE: SiteConfig = {
     name: "Alwan",

@@ -29,10 +29,12 @@ interface MetricsGatesTabProps {
     holdoutSample: HoldoutSampleSnapshot | null;
 }
 
-/** Handles MAPE whether exported as decimal ratio (0.085) or percentage (8.5). */
+/**
+ * Formats MAPE exported as a decimal ratio by scikit-learn's
+ * `mean_absolute_percentage_error` (e.g. 0.0796 -> "7.96%").
+ */
 function formatMape(value: number): string {
-    const pct = Math.abs(value) <= 1 ? value * 100 : value;
-    return formatPercent(pct, 2);
+    return formatPercent(value * 100, 2);
 }
 
 function formatOperator(op: string): string {
@@ -47,6 +49,7 @@ function formatGateValue(metric: string, value: number): string {
     if (lower.includes("mae") || lower.includes("rmse")) return formatUsd(value, 2);
     if (lower.includes("mape")) return formatMape(value);
     if (lower.includes("r2") || lower.includes("r²")) return value.toFixed(4);
+    if (lower.includes("integrity")) return `${formatPercent(value * 100, 0)} (${value.toFixed(1)})`;
     if (value !== 0 && Math.abs(value) < 1e-3) return value.toExponential(2);
     return formatNumber(value, 4);
 }
@@ -170,9 +173,18 @@ export function MetricsGatesTab({
             {/* Split metrics table */}
             <section aria-labelledby="split-metrics-title">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 id="split-metrics-title" className="font-display text-xl font-semibold text-ink">
-                        Evaluation across data splits
-                    </h3>
+                    <div>
+                        <h3
+                            id="split-metrics-title"
+                            className="font-display text-xl font-semibold text-ink"
+                        >
+                            Evaluation across data splits
+                        </h3>
+                        <p className="mt-1 text-xs text-ink-muted">
+                            Static offline evaluation from model training — not recomputed from
+                            live form inputs.
+                        </p>
+                    </div>
                     <p className="numeric text-xs text-ink-muted">
                         Total rows: {formatNumber(totalRows)} ({formatNumber(trainRows)} /{" "}
                         {formatNumber(valRows)} / {formatNumber(testRows)})
@@ -247,8 +259,8 @@ export function MetricsGatesTab({
                             Automated quality gates
                         </h3>
                         <p className="mt-1 text-sm text-ink-muted">
-                            Every candidate model run must satisfy all gates before promotion to the
-                            MLflow registry.
+                            Every candidate model run must satisfy all gates before registration in the
+                            MLflow Model Registry and promotion to <span className="numeric">@champion</span>.
                         </p>
                     </div>
                     <StatusBadge variant={metrics.allGatesPassed ? "success" : "danger"}>

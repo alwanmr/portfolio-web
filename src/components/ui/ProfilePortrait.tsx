@@ -17,8 +17,8 @@ interface ProfilePortraitProps {
     alt?: string;
     monogram?: string;
     shape?: PortraitShape;
-    /** Set true for above-the-fold (hero) usage. */
-    priority?: boolean;
+    /** Set true for above-the-fold (hero) usage. Maps to next/image `preload`. */
+    preload?: boolean;
     sizes?: string;
     className?: string;
 }
@@ -26,13 +26,15 @@ interface ProfilePortraitProps {
 /**
  * Renders the portrait photo. If the file is missing or fails to load,
  * it falls back to a clean monogram tile (never a broken image icon).
+ *
+ * Drop the photo at `public/images/profile/portrait.jpg`.
  */
 export function ProfilePortrait({
     src = SITE.portrait.src,
     alt = SITE.portrait.alt,
     monogram = SITE.portrait.monogram,
     shape = "portrait",
-    priority = false,
+    preload = false,
     sizes = "(min-width: 1024px) 420px, (min-width: 640px) 40vw, 90vw",
     className = "",
 }: ProfilePortraitProps) {
@@ -66,9 +68,9 @@ export function ProfilePortrait({
                 alt={alt}
                 fill
                 sizes={sizes}
-                priority={priority}
+                preload={preload}
                 onError={() => setFailed(true)}
-                className="object-cover"
+                className="object-cover object-top"
             />
         </div>
     );

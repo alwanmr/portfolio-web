@@ -20,7 +20,8 @@ interface LightboxModalProps {
     /** Tailwind aspect class for the thumbnail frame. */
     thumbAspect?: string;
     thumbSizes?: string;
-    priority?: boolean;
+    /** Maps to next/image `preload`; only for above-the-fold thumbnails. */
+    preload?: boolean;
     className?: string;
 }
 
@@ -36,7 +37,7 @@ export function LightboxModal({
     caption,
     thumbAspect = "aspect-[16/10]",
     thumbSizes = "(min-width: 1024px) 480px, (min-width: 640px) 45vw, 92vw",
-    priority = false,
+    preload = false,
     className = "",
 }: LightboxModalProps) {
     const dialogRef = useRef<HTMLDialogElement>(null);
@@ -91,7 +92,7 @@ export function LightboxModal({
                         alt={alt}
                         fill
                         sizes={thumbSizes}
-                        priority={priority}
+                        preload={preload}
                         className="object-contain"
                     />
                 </span>
@@ -158,8 +159,8 @@ export function LightboxModal({
                                             disabled={option.value !== "fit" && naturalWidth === null}
                                             onClick={() => setZoom(option.value)}
                                             className={`min-h-11 min-w-12 px-3 text-sm font-medium transition-colors disabled:opacity-40 ${zoom === option.value
-                                                ? "bg-surface text-ink"
-                                                : "hover:bg-surface/10"
+                                                    ? "bg-surface text-ink"
+                                                    : "hover:bg-surface/10"
                                                 }`}
                                         >
                                             {option.label}

@@ -70,7 +70,7 @@ export function ProfilePortrait({
                 sizes={sizes}
                 preload={preload}
                 onError={() => setFailed(true)}
-                className="object-cover object-top"
+                className="object-cover object-center"
             />
         </div>
     );
